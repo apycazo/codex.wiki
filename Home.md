@@ -17,3 +17,8 @@ Content can be checked with:
 ```bash
 keytool -v -list -keystore devcert.jks -storepass devcertpwd
 ```
+
+## Spring cloud gateway
+
++ https://www.baeldung.com/spring-cloud-gateway
++ https://www.baeldung.com/spring-cloud-custom-gateway-filters
