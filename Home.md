@@ -22,3 +22,24 @@ keytool -v -list -keystore devcert.jks -storepass devcertpwd
 
 + https://www.baeldung.com/spring-cloud-gateway
 + https://www.baeldung.com/spring-cloud-custom-gateway-filters
+
+## Sample .editorconfig file
+
+```
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+max_line_length = 80
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.java]
+ij_java_align_multiline_parameters = false
+```
