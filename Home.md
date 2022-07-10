@@ -43,3 +43,12 @@ trim_trailing_whitespace = false
 [*.java]
 ij_java_align_multiline_parameters = false
 ```
+
+## Jersey thread binding to spring
+
+```java
+ServletContextHandler sch = new ServletContextHandler(0);
+// ...
+EnumSet<DispatcherType> request = EnumSet.of(REQUEST);
+sch.addFilter(RequestContextFilter.class, "/*", request);
+```
