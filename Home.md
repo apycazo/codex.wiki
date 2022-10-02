@@ -4,6 +4,19 @@ For the moment, this page will just be used to save quick notes about stuff to b
 
 ## certificates
 
+### Certificate fields
+
+
+Key | Field name | Description | Example
+-- | -- | -- | --
+CN | Common Name | This is fully qualified domain name that you wish to secure | *.wikipedia.org
+O | Organization Name | Usually the legal name of a company or entity and should include any suffixes such as Ltd., Inc., or Corp. | Wikimedia Foundation, Inc.
+OU | Organizational Unit | Internal organization department/division name | IT
+L | Locality | Town, city, village, etc. name | San Francisco
+ST | State | Province, region, county or state. This should not be abbreviated (e.g. West Sussex, Normandy, New Jersey). | California
+C | Country | The two-letter ISO code for the country where your organization is located | US
+EMAIL | Email Address | The organization contact, usually of the certificate administrator or IT department |  
+
 ### Sample 1
 
 ```bash
@@ -20,12 +33,23 @@ Content can be checked with:
 keytool -v -list -keystore devcert.jks -storepass devcertpwd
 ```
 
+or 
+```bash
+openssl x509 -in public.crt -text
+```
+
 ### Using PEM format
 
 Create the certificate with:
 
 ```bash
 openssl req -x509 -newkey rsa:4096 -keyout private.pem -out public.crt -days 3650 -nodes
+```
+
+or, using a non-interactive request:
+
+```bash
+openssl req -x509 -newkey rsa:4096 -keyout private.pem -out public.crt -days 3650 -nodes -subj "/C=ES/ST=Madrid/O=Development/CN=localhost"
 ```
 
 This will:
@@ -40,6 +64,11 @@ We can create a p12 keystore file (containing both the certificate and the priva
 
 ```bash
 openssl pkcs12 -export -out keyStore.p12 -inkey private.pem -in public.crt
+```
+
+We can check the certificate info with:
+```bash
+openssl x509 -in public.crt -text
 ```
 
 ## Spring cloud gateway
