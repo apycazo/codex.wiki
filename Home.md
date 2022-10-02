@@ -58,7 +58,7 @@ This will:
 - Write the private key as `private.pem`.
 - Write the public certificate as `public.crt`.
 - The expiration value is set to 10 years.
-- The key file is not encrypted (nodes).
+- The key file is not encrypted. To use a password, remove the -nodes option.
 
 We can create a p12 keystore file (containing both the certificate and the private key) with:
 
@@ -69,6 +69,15 @@ openssl pkcs12 -export -out keyStore.p12 -inkey private.pem -in public.crt
 We can check the certificate info with:
 ```bash
 openssl x509 -in public.crt -text
+```
+
+### Create certificates, all in one
+
+```bash
+# Create a private key and public certificate, with password 's3cr3t' (check -passout option for more secure methods)
+openssl req -x509 -newkey rsa:4096 -keyout private.pem -out public.crt -days 3650 -passout pass:"s3cr3t" -subj "/C=ES/ST=Madrid/O=Development/CN=localhost"
+# Create a pkcs12 format file, with the created private/public values. This will ask the pem file password, and to create the p12 password.
+openssl pkcs12 -export -out keyStore.p12 -inkey private.pem -in public.crt -password pass:"s3cr3t"
 ```
 
 ## Spring cloud gateway
