@@ -343,7 +343,7 @@ swagger       = { id = "org.hidetake.swagger.generator", version.ref = "swagger"
 ```
 server {
   listen 443 ssl;
-  server_name pandasecuritytest.devo.*;
+  server_name sub.domain.*;
   ssl on;
   ssl_session_timeout 5m;
   ssl_protocols SSLv2 SSLv3 TLSv1;
@@ -400,7 +400,7 @@ server {
     proxy_read_timeout 630;
     proxy_pass http://local_server;
 
-    return 307 https://$host/devo$request_uri;
+    return 307 https://$host/myserver$request_uri;
   }
 }
 ```
