@@ -338,3 +338,69 @@ sonarqube     = { id = "org.sonarqube", version.ref = "sonarqube" }
 swagger       = { id = "org.hidetake.swagger.generator", version.ref = "swagger" }
 ```
 
+## Sample nginx config
+
+```
+server {
+  listen 443 ssl;
+  server_name pandasecuritytest.devo.*;
+  ssl on;
+  ssl_session_timeout 5m;
+  ssl_protocols SSLv2 SSLv3 TLSv1;
+  #make sure you already have this certificate pair!
+  ssl_certificate /path/certs/server.crt;
+  ssl_certificate_key /path/certs/server.key;
+
+  ssl_session_cache shared:SSL:10m;
+
+  root /var/www/html;
+
+  location / {
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port $server_port;
+    proxy_set_header X-Forwarded-Server $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-NginX-Proxy true;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header SSL_DN $ssl_client_s_dn;
+    proxy_set_header SSL_SN $ssl_client_serial;
+    proxy_set_header Host $host;
+    proxy_redirect off;
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_ssl_session_reuse off;
+
+    keepalive_timeout 630;
+    proxy_connect_timeout 75;
+    proxy_send_timeout 630;
+    proxy_read_timeout 630;
+    proxy_pass http://local_server;
+  }
+
+  location /ws-federation {
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port $server_port;
+    proxy_set_header X-Forwarded-Server $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-NginX-Proxy true;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header SSL_DN $ssl_client_s_dn;
+    proxy_set_header SSL_SN $ssl_client_serial;
+    proxy_set_header Host $host;
+    proxy_redirect off;
+    proxy_request_buffering off;
+    proxy_http_version 1.1;
+    proxy_ssl_session_reuse off;
+
+    keepalive_timeout 630;
+    proxy_connect_timeout 75;
+    proxy_send_timeout 630;
+    proxy_read_timeout 630;
+    proxy_pass http://local_server;
+
+    return 307 https://$host/devo$request_uri;
+  }
+}
+```
