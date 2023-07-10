@@ -404,3 +404,26 @@ server {
   }
 }
 ```
+
+## Jetty header resolver
+
+Remember to register a `ForwardedRequestCustomizer` so the headers are correctly processed into the current request data.
+
+```java
+  protected void configureHttp() {
+    httpPortNumber = resolvePort(webApp.httpPort());
+    if (httpPortNumber != -1) {
+      log.info("Http port configured to value '{}'", httpPortNumber);
+      HttpConfiguration config = webApp.generateHttpConfiguration();
+      config.setSendServerVersion(false);
+      if (webApp.forwardedRequestCustomizationEnabled()) {
+        config.addCustomizer(new ForwardedRequestCustomizer());
+      }
+      HttpConnectionFactory factory = new HttpConnectionFactory(config);
+      ServerConnector connector = new ServerConnector(this, factory);
+      connector.setPort(httpPortNumber);
+      connector.setShutdownIdleTimeout(5_000);
+      addConnector(connector);
+    }
+  }
+```
