@@ -338,6 +338,41 @@ sonarqube     = { id = "org.sonarqube", version.ref = "sonarqube" }
 swagger       = { id = "org.hidetake.swagger.generator", version.ref = "swagger" }
 ```
 
+## Simple Nginx SSL proxy config
+
+```
+server {
+  listen 80 default_server;
+  root /var/www/html;
+  index index.html index.htm index.nginx-debian.html;
+  server_name _;
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}
+
+server {
+  listen 443 ssl default_server;
+
+  ssl_certificate           /etc/nginx/ssl/nginx-ss.crt;
+  ssl_certificate_key       /etc/nginx/ssl/nginx-ss.key;
+
+  location / {
+    proxy_hide_header       access-control-allow-origin;
+    add_header              access-control-allow-origin "*" always;
+    proxy_set_header        X-Real-IP       $remote_addr;
+    proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header        X-NginX-Proxy   true;
+    proxy_set_header        Host            $http_host;
+    proxy_pass              http://localhost:8080;
+    proxy_ssl_session_reuse off;
+    proxy_redirect          off;
+  }
+} 
+```
+
+
 ## Sample nginx config
 
 ```
