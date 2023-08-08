@@ -340,6 +340,14 @@ swagger       = { id = "org.hidetake.swagger.generator", version.ref = "swagger"
 
 ## Simple Nginx SSL proxy config
 
+Create a certificate with:
+
+```
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/nginx/ssl/nginx-ss.key -out /etc/nginx/ssl/nginx-ss.crt
+```
+
+And edit /etc/nginx/conf.d/default with:
+
 ```
 server {
   listen 80 default_server;
