@@ -2,6 +2,12 @@
 
 For the moment, this page will just be used to save quick notes about stuff to be reviewed later.
 
+## TODO
+
+- certificate management library
+- simple saml/open id
+- gradle plugin
+
 ## certificates
 
 ### Certificate fields
